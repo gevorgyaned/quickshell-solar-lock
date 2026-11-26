@@ -394,7 +394,7 @@ Rectangle {
                                     texture: Texture { source: root.tex("2k_earth_nightmap.jpg"); generateMipmaps: true; mipFilter: Texture.Linear }
                                 }
                             }
-                            NumberAnimation on eulerRotation.y { from: 0; to: 360; duration: orbit.modelData.spin * 1000; loops: Animation.Infinite }
+                            NumberAnimation on eulerRotation.y { from: 0; to: orbit.modelData.spin > 0 ? 360 : -360; duration: Math.abs(orbit.modelData.spin) * 1000; loops: Animation.Infinite }
                         }
                         // earth: clouds + thin atmosphere
                         Model {
